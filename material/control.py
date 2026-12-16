@@ -26,7 +26,7 @@ JOINT_NAMES = [
 ]
 
 def main():
-	URDF_PATH = 'so101_new_calib.urdf'
+	URDF_PATH = 'so101_rrz.urdf'
 	my_chain = ikpy.chain.Chain.from_urdf_file(URDF_PATH, tip="gripper_frame_link")
 	my_chain.active_links_mask[0]=False
 
@@ -45,7 +45,7 @@ def main():
 		robot.bus.write("Goal_Velocity", j, v)
 		robot.bus.write("Acceleration", j, a)
 
-	target_offset = [ 0.35, 0, 0.2]
+	target_offset = [ 0.20, 0, 0.2]
 
 	# points on a vertical line
 	points = []
